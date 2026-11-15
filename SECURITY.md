@@ -2,7 +2,7 @@
 
 ## What this is
 
-The Dusk Reborn MCP server and REST API are public and read-only. They need no account and no key, and they expose no
+The Dusk Reborn RPG MCP server and REST API are public and read-only. They need no account and no key, and they expose no
 player accounts, inventories, trades or private data. Nothing can be changed through them.
 
 ## Reporting a problem

@@ -1,7 +1,7 @@
 # Contributing
 
 Thanks for looking. This repository contains documentation, examples and the registry description (`server.json`) for
-the Dusk Reborn MCP server.
+the Dusk Reborn RPG MCP server.
 
 ## What is welcome
 

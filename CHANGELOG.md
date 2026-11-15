@@ -2,6 +2,13 @@
 
 All notable changes to the public MCP server and its documentation. Dates are when the change was live.
 
+## 1.0.1 - 2026-11-15
+
+- Renamed to "Dusk Reborn RPG MCP server" (registry title and documentation). The registry name
+  `com.pkmnreborn/pokemon-dusk-reborn` and the endpoint are unchanged.
+- README rebuilt: banner, architecture diagram, real example output and design notes.
+- Docs link check now retries transient network errors.
+
 ## 1.0.0 - 2026-11-15
 
 First tagged release and first registry listing.
