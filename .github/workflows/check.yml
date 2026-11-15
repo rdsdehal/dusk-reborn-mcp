@@ -42,7 +42,7 @@ jobs:
               https://pkmnreborn.com/api/v1|https://pkmnreborn.com/api/v1/|https://pkmnreborn.com/mcp) continue ;;
               *"'"*) continue ;;
             esac
-            code=$(curl -s -o /dev/null -L -m 30 -A 'dusk-reborn-mcp-docs-check' -w '%{http_code}' "$url" || true)
+            code=$(curl -s -o /dev/null -L -m 30 --retry 3 --retry-delay 3 --retry-all-errors -A 'dusk-reborn-mcp-docs-check' -w '%{http_code}' "$url" || true)
             case "$code" in
               2*|3*) ;;
               *) echo "FAIL $code $url"; fail=1 ;;
