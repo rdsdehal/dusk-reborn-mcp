@@ -89,7 +89,8 @@ game's Stock Market is switched off, `/mcp` answers `404`.
 
 ## About the game
 
-Pokemon Dusk Reborn is a free-to-play browser RPG made by fans, for fans. You can play it at
+Pokemon Dusk Reborn is a free-to-play browser RPG made by fans, for fans. It is run as a not-for-profit hobby
+project: nobody is paid, and any money that comes in through PayPal goes to server costs. You can play it at
 <https://pkmnreborn.com> (how to play: <https://pkmnreborn.com/how-to-play.php>) and chat with players on
 [Discord](https://discord.gg/FwWCv3S).
 
