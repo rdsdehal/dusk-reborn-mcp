@@ -1,0 +1,35 @@
+name: Wrong data
+description: The server returned a value that looks wrong.
+labels: ["data"]
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: Tool or route
+      placeholder: get_pokemon_price, /api/v1/market/ShadowShellder
+    validations:
+      required: true
+  - type: textarea
+    id: request
+    attributes:
+      label: Arguments you sent
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: got
+    attributes:
+      label: What you got
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and why
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        Reference prices are rebuilt about hourly from completed player sales and are not live quotes. Please read
+        docs/data-notes.md before reporting a price that is merely different from what you expected.

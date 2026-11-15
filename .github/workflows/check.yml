@@ -1,0 +1,48 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "23 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: server.json is valid and consistent
+        run: |
+          jq -e . server.json > /dev/null
+          desc_len=$(jq -r '.description | length' server.json)
+          echo "description length: $desc_len"
+          test "$desc_len" -le 100
+          jq -e '.name == "com.pkmnreborn/pokemon-dusk-reborn"' server.json > /dev/null
+
+      - name: no em dashes in public text
+        run: |
+          if grep -rIl --exclude-dir=.git $'\xe2\x80\x94' . ; then
+            echo "em dash found"; exit 1
+          fi
+
+      - name: links in the docs answer
+        run: |
+          grep -rhoE 'https?://[^ )>"`]+' README.md docs SECURITY.md CONTRIBUTING.md CHANGELOG.md \
+            | sed -E 's/[.,;:]+$//' | sort -u > urls.txt
+          fail=0
+          while read -r url; do
+            case "$url" in
+              *'{'*|*example.com*|*localhost*) continue ;;
+            esac
+            code=$(curl -s -o /dev/null -L -m 30 -A 'dusk-reborn-mcp-docs-check' -w '%{http_code}' "$url" || true)
+            case "$code" in
+              2*|3*) ;;
+              *) echo "FAIL $code $url"; fail=1 ;;
+            esac
+          done < urls.txt
+          exit $fail

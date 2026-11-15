@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Bug in the game itself
+    url: https://discord.gg/FwWCv3S
+    about: Use the #bugs-and-errors channel on Discord for anything about playing the game.
+  - name: Security report
+    url: https://github.com/rdsdehal/dusk-reborn-mcp/blob/main/SECURITY.md
+    about: Please do not post security details in a public issue. See SECURITY.md.
