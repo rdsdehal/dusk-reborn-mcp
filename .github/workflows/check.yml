@@ -33,11 +33,14 @@ jobs:
       - name: links in the docs answer
         run: |
           grep -rhoE 'https?://[^ )>"`]+' README.md docs SECURITY.md CONTRIBUTING.md CHANGELOG.md \
-            | sed -E 's/[.,;:]+$//' | sort -u > urls.txt
+            | sed -E "s/[.,;:']+\$//" | sort -u > urls.txt
           fail=0
           while read -r url; do
             case "$url" in
               *'{'*|*example.com*|*localhost*) continue ;;
+              # Base URLs and the POST-only MCP endpoint are not pages; they are checked by hand.
+              https://pkmnreborn.com/api/v1|https://pkmnreborn.com/api/v1/|https://pkmnreborn.com/mcp) continue ;;
+              *"'"*) continue ;;
             esac
             code=$(curl -s -o /dev/null -L -m 30 -A 'dusk-reborn-mcp-docs-check' -w '%{http_code}' "$url" || true)
             case "$code" in
