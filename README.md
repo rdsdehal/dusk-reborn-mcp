@@ -85,6 +85,7 @@ About 60 requests a minute and 1,000 an hour per client address. Over that the s
 
 ## Also available
 
+- Official MCP Registry entry: `com.pkmnreborn/pokemon-dusk-reborn` ([registry API](https://registry.modelcontextprotocol.io/v0/servers?search=pkmnreborn))
 - Human-readable developer guide: <https://pkmnreborn.com/developers>
 - REST API with the same data: [OpenAPI description](https://pkmnreborn.com/api/v1/openapi.json), notes in
   [docs/api.md](docs/api.md)
