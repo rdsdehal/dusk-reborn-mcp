@@ -14,6 +14,8 @@
 ![Transport](https://img.shields.io/badge/transport-Streamable%20HTTP-8b7bff?style=flat-square)
 [![License](https://img.shields.io/badge/docs%20license-MIT-lightgrey?style=flat-square)](LICENSE)
 
+[![Dusk Reborn RPG MCP server](https://mcprush.com/badge/dusk-reborn-rpg-mcp/card.svg)](https://mcprush.com/to/dusk-reborn-rpg-mcp?ref=badge)
+
 [**Connect**](#-connect-in-30-seconds) ·
 [**Tools**](#-tools) ·
 [**See it work**](#-see-it-work) ·
