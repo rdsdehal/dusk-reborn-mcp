@@ -8,9 +8,12 @@ Market tools accept a form name with or without the space (`ShadowShellder` or `
 want the exact in-game name.
 
 Colors on the Stock Market: Shadow, Haunted, Frost, Glitter, Demon, Golden, Eternal, Baby. The Pokedex tools also use
-`Normal` and `Shiny` for the uncolored base forms and shiny forms. `form_type` is `base` or `mega`.
+`Normal` and `Shiny` for the uncolored base forms and shiny forms. `form_type` is `base`, `mega`, `mega_x`, `mega_y` or
+`unbound`. Forms written with brackets, such as `Mew(Christmas)`, `Vulpix(Alolan)` or `Shaymin(Sky)`, are exact in-game
+names of their own.
 
-The field lists below were checked against the live server on 2026-11-15. Fields can be added over time, so read the
+The field lists below were checked against the live server on 2026-11-15, and the Pokedex tools again on 2026-12-26. Fields can be added over
+time, so read the
 ones you need by name and ignore the rest.
 
 ## get_pokedex_variants
@@ -22,8 +25,8 @@ Every form registered in the game for one base species.
 | `species` | string, required | Base species name such as `Mew`, `Lugia` or `Rayquaza`, up to 40 characters. A colored form name returns a not-found message. |
 
 Result: `result` with `species`, `dex_number`, `page` (the game's Pokedex page), `count` and `variants`. Each variant has
-`name` (exact in-game name), `label`, `species`, `color`, `form_type`, `irregular_name`, `artwork_url` and
-`artwork_status`. A `meta` object names the source.
+`name` (exact in-game name), `label`, `species`, `color`, `form_type`, `irregular_name`, `artwork_url`,
+`artwork_status`, `stats` and `types`. A `meta` object names the source.
 
 ## check_pokedex_forms
 
@@ -33,9 +36,21 @@ Does each exact form name exist?
 |---|---|---|
 | `names` | array of strings, required | 1 to 25 exact in-game names of up to 40 characters, for example `["FrostMegaLugia", "GlitterMegaRegice"]` |
 
-Result: `result.count` and `result.results`. Each entry has `requested`, `status`, `name`, `artwork_status` and
-`artwork_url`. `status` is `registered`, `registered_artwork_missing` or `not_registered`. For a name that is not
+Result: `result.count` and `result.results`. Each entry has `requested`, `status`, `name`, `artwork_status`,
+`artwork_url`, `stats` and `types`. `status` is `registered`, `registered_artwork_missing` or
+`not_registered`. For a name that is not
 registered, `name`, `artwork_status` and `artwork_url` are `null`.
+
+## Stats and types
+
+Both Pokedex tools return them for each registered form.
+
+- `types`: a list of one or two type names, for example `["Fire", "Dragon"]`.
+- `stats`: `hp`, `attack`, `defense`, `speed`, `special_attack` and `special_defense`. It is `null` when the game has no
+  stats for a record, and so are the two special stats for the few records without them.
+
+In the game, special moves use the two special stats blended with attack and defense. Team simulations (Draft and
+Factions) do not use them yet.
 
 ## search_pokemon
 

@@ -85,7 +85,7 @@ Arguments and result fields for each tool: **[docs/tools.md](docs/tools.md)**.
 
 ## 🎬 See it work
 
-Real output from the live server (2026-11-15), trimmed for length.
+Real output from the live server, trimmed for length. The Mew example is from 2026-12-26, the price example from 2026-11-15.
 
 **Prompt:** *"Which forms of Mew are registered, and how many?"*
 
@@ -94,12 +94,15 @@ Real output from the live server (2026-11-15), trimmed for length.
 {
   "species": "Mew",
   "dex_number": 151,
-  "count": 11,
+  "count": 16,
   "variants": [
-    { "name": "Mew",      "color": "Normal", "form_type": "base" },
-    { "name": "MegaMew",  "color": "Normal", "form_type": "mega" },
-    { "name": "ShinyMew", "color": "Shiny",  "form_type": "base" }
-    // ...8 more
+    { "name": "Mew",            "color": "Normal", "form_type": "base",
+      "types": ["Psychic"],
+      "stats": { "hp": 100, "attack": 100, "defense": 100, "speed": 100,
+                 "special_attack": 100, "special_defense": 100 } },
+    { "name": "Mew(Christmas)", "color": "Normal", "form_type": "base" },
+    { "name": "MegaMew",        "color": "Normal", "form_type": "mega" }
+    // ...13 more
   ]
 }
 ```

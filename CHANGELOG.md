@@ -2,6 +2,18 @@
 
 All notable changes to the public MCP server and its documentation. Dates are when the change was live.
 
+## 2026-12-26
+
+No change to the tools, their arguments or the endpoint.
+
+- Pokedex results (`get_pokedex_variants`, `check_pokedex_forms` and the matching REST routes) include each form's
+  `types` and six `stats`, including Special Attack and Special Defense.
+- The game added forms, among them Alolan, Galarian, Hisuian and Paldean regional forms, Mega X and Y, more official
+  Megas and the Mew(Christmas) colors. `form_type` can be `mega_x` or `mega_y`.
+- Some forms were renamed, for example `GoldenMewtwo` to `GoldenMegaMewtwoY` and `Shaymin(Fly)` to `Shaymin(Sky)`.
+  Use the new names.
+- Documentation updated to match.
+
 ## 1.0.1 - 2026-11-15
 
 - Renamed to "Dusk Reborn RPG MCP server" (registry title and documentation). The registry name
